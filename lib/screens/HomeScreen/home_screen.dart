@@ -19,6 +19,7 @@ import '../ProductListScreen/product_list_screen.dart';
 import '../ProductDetailScreen/product_detail_screen.dart';
 import '../NotificationScreen/notification_screen.dart';
 import '../KelolaAlamatScreen/kelola_alamat_screen.dart';
+import '../ChatScreen/chat_screen.dart'; // ✅ Import ChatScreen
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -63,6 +64,10 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationScreen()));
   }
 
+  void _goToChat() {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen()));
+  }
+
   void _showAddressBottomSheet() {
     showModalBottomSheet(
       context: context,
@@ -80,6 +85,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F9FB),
+      // ✅ TAMBAHAN: Floating Action Button untuk Chat AI
+      floatingActionButton: FloatingActionButton(
+        onPressed: _goToChat,
+        backgroundColor: const Color(0xFF004AC6),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        child: const Icon(Icons.chat_bubble_outline, color: Colors.white),
+      ),
       body: Column(
         children: [
           Expanded(
@@ -96,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   _buildSliverAppBar(),
                   SliverToBoxAdapter(child: _buildBodyContent()),
                   _buildProductSliverGrid(),
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                  const SliverToBoxAdapter(child: SizedBox(height: 80)), // ✅ Spasi ekstra untuk FAB
                 ],
               ),
             ),
@@ -117,55 +129,10 @@ class _HomeScreenState extends State<HomeScreen> {
       elevation: 0,
       toolbarHeight: 64,
       titleSpacing: 16,
-      title: Row(
+      // ✅ PERBAIKAN: Hanya Logo, tanpa alamat
+      title: const Row(
         children: [
-          const LogoHorizontal(),
-          const SizedBox(width: 12),
-          Expanded(
-            child: GestureDetector(
-              onTap: _showAddressBottomSheet,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.location_on, color: AppColors.primary, size: 12),
-                      const SizedBox(width: 4),
-                      const Flexible(
-                        child: Text(
-                          'Alamat Pengiriman',
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontFamily: 'Plus Jakarta Sans',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      const Icon(Icons.keyboard_arrow_down, color: AppColors.textSecondary, size: 14),
-                    ],
-                  ),
-                  Text(
-                    context.watch<AddressProvider>().displayAddress.isEmpty 
-                        ? 'Pilih Alamat' 
-                        : context.watch<AddressProvider>().displayAddress,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                    style: const TextStyle(
-                      fontFamily: 'Plus Jakarta Sans',
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          LogoHorizontal(),
         ],
       ),
       actions: [
