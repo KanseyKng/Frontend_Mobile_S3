@@ -1,4 +1,4 @@
-override// lib/screens/ChatScreen/chat_screen.dart
+// lib/screens/ChatScreen/chat_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart'; // ✅ Tambahan Import
 import '../../theme/app_theme.dart';
@@ -7,7 +7,7 @@ import '../../services/chatbot_service.dart';
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
 
-  @override
+  
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
