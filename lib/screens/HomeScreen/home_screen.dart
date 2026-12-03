@@ -85,13 +85,18 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F9FB),
-      // ✅ TAMBAHAN: Floating Action Button untuk Chat AI
-      floatingActionButton: FloatingActionButton(
-        onPressed: _goToChat,
-        backgroundColor: const Color(0xFF004AC6),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        child: const Icon(Icons.chat_bubble_outline, color: Colors.white),
+      
+      // ✅ PERBAIKAN: Menambahkan margin agar tombol chat tidak menutupi bottom nav
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 70.0), // Angka ini mendorong tombol ke atas
+        child: FloatingActionButton(
+          onPressed: _goToChat,
+          backgroundColor: const Color(0xFF004AC6),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          child: const Icon(Icons.chat_bubble_outline, color: Colors.white),
+        ),
       ),
+      
       body: Column(
         children: [
           Expanded(
@@ -108,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   _buildSliverAppBar(),
                   SliverToBoxAdapter(child: _buildBodyContent()),
                   _buildProductSliverGrid(),
-                  const SliverToBoxAdapter(child: SizedBox(height: 80)), // ✅ Spasi ekstra untuk FAB
+                  const SliverToBoxAdapter(child: SizedBox(height: 80)), // Spasi ekstra untuk FAB
                 ],
               ),
             ),
